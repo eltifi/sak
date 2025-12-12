@@ -1,5 +1,5 @@
-# Start with the official Fedora 42 base image
-FROM fedora:42
+# Start with the official Fedora 44 base image
+FROM fedora:44
 
 # Install basic tools and create a non-root user
 # Opting out of weak dependencies and docs, and cleaning caches reduces image size.
