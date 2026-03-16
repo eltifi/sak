@@ -25,7 +25,7 @@ RUN dnf install -y --setopt=install_weak_deps=false --nodocs \
     tmux         \
     wget         \
     # Install pnpm globally and clean up caches
-    && npm install -g pnpm \
+    && npm install -g pnpm@8.15.9 \
     && npm cache clean --force \
     # Clean dnf cache
     && dnf clean all \
