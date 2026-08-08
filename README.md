@@ -11,6 +11,7 @@ docker pull ghcr.io/eltifi/sak:latest
 ## Features
 
 This image includes the following tools:
+
 - **System Utilities**: `bash`, `nano`, `htop`, `ncdu`, `tmux`, `fzf`
 - **Networking Tools**: `curl`, `wget`, `net-tools`, `iputils`, `bind-utils`, `tcpdump`
 - **Development Tools**: `git`, `python3`, `nodejs`, `npm`, `pnpm`
@@ -28,10 +29,10 @@ This will launch a container with the default shell set to `bash`. The container
 
 ### Accessing VMs with SSH
 
-You can mount your local `.ssh` directory as a volume to securely access your virtual machines (VMs) from within the container.
+You can securely access your virtual machines (VMs) from within the container by forwarding your SSH agent. This avoids exposing your private keys directly to the container.
 
 ```bash
-docker run -it -v ~/.ssh:/home/admin/.ssh ghcr.io/eltifi/sak:latest
+docker run -it -v $SSH_AUTH_SOCK:/ssh-agent -e SSH_AUTH_SOCK=/ssh-agent ghcr.io/eltifi/sak:latest
 ```
 
 This allows you to use tools like `ssh` and `rsync` to connect to and manage your VMs seamlessly.
